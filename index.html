@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <!-- Metadados do documento -->
+    <meta charset="UTF-8">
+    <title>Otherworld Legends</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Link para o arquivo de estilos -->
+    <link rel="stylesheet" href="estilo.css">
+</head>
+
+<body>
+    <!-- Início do cabeçalho: logo, banner e barra de navegação -->
+    <header>
+        <div class="cabecalho">
+            <!-- Bloco do logo -->
+            <div class="logo">
+                <img src="imagens/herois.jpg" alt="Imagem de combate do jogo">
+            </div>
+            <!-- Bloco do banner principal -->
+            <div class="banner">
+                <img src="imagens/otherword.jpg" alt="Banner do jogo">
+            </div>
+        </div>
+
+        <!-- Barra de navegação principal -->
+        <div class="barra-navegacao">
+            <nav>
+                <ul>
+                    <li><a href="https://dynami-battles.fandom.com/pt-br/wiki/Otherworld_Legends">Heróis</a></li>
+                    <li><a href="https://store.steampowered.com/app/1761380/Otherworld_Legends/">Steam</a></li>
+                    <li><a href="https://otherworld-legends.fandom.com/wiki/Otherworld_Legends_Wiki">Wiki</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Controle para mudar cor do fundo -->
+        <div class="controle-fundo">
+            <button id="change-bg" type="button" title="Mudar cor do fundo">Mudar cor do fundo</button>
+        </div>
+    </header>
+    <!-- Fim do cabeçalho -->
+
+    <!-- Conteúdo principal da página -->
+    <main>
+        <section class="container">
+            <div class="main-content">
+                <!-- Área com destaque sobre o Steam / descrição inicial do jogo -->
+                <div class="conteudo-steam">
+                    <h2>Otherworld Legends - Steam</h2>
+                    <article>Em Otherworld Legends, guerreiros de diferentes épocas e mundos são misteriosamente
+                        convocados
+                        para uma miragem — um reino ilusório criado pelo enigmático Asurendra. Nesse lugar mística e
+                        traiçoeira,
+                        os heróis enfrentam hordas de inimigos, armadilhas mortais e desafios imprevisíveis.
+                    </article>
+                    <article>Cada personagem traz suas próprias habilidades, estilos de luta e histórias únicas,
+                        formando uma
+                        equipe improvável que precisa explorar masmorras geradas aleatoriamente, derrotar chefes
+                        poderosos e
+                        desvendar os segredos por trás desse universo distorcido. Com um visual retrô moderno e combates
+                        intensos, Otherworld Legends mistura ação, estratégia e fantasia em uma jornada épica de
+                        sobrevivência e descoberta.</article>
+                </div>
+
+                <!-- Seção 'Sobre o jogo' com imagens e parágrafos explicativos -->
+                <div class="sobre-jogo">
+                    <h2>Sobre o jogo</h2>
+                    <article>Controle heróis poderosos com estilos de jogo exclusivos...</article>
+                    <img src="imagens/imggif.gif" alt="">
+                    <p>"Lutadores ferozes de diferentes regiões e eras foram invocados para a miragem, um reino criado
+                        por
+                        Asurendra. Nesse lugar, eles são testados em uma sequência aparentemente infinita de desafios;
+                        ao
+                        mesmo tempo, os lutadores tentam desvendar os segredos desse domínio em constante mutação..."
+                        Este é um jogo roguelike beat-'em-up repleto de ação eletrizante.
+                    </p>
+                    <img src="imagens/gifgame.gif" alt="">
+                    <p>Misture e combine o arsenal de habilidades dos heróis com itens que aprimoram capacidade, os
+                        quais
+                        podem ser encontrados nos níveis, a fim de criar diversos conjuntos superpoderosos, que podem
+                        causar
+                        danos devastadores.</p>
+                    <img src="imagens/img2.gif" alt="">
+                </div>
+            </div>
+
+            <!-- Barra lateral com informações do Steam / recursos do jogo -->
+            <aside class="sidebar">
+                <div class="steam-info">
+                    <ul class="features">
+                        <li><span>👤</span> Um jogador</li>
+                        <li><span>👥</span> Cooperativo on-line</li>
+                        <li><span>🌐</span> Coop. em rede local (LAN)</li>
+                        <li><span>🧩</span> ChillyRoom</li>
+                        <li><span>💥</span> Ação, Indie, RPG, Roguelike, Metroidvania, Hack and Slash</li>
+                    </ul>
+                    <p class="subtitulo">Compatibilidade parcial com controle</p>
+                    <ul class="features">
+                        <li><span>🎮</span> Controles de Xbox</li>
+                        <li><span>⚠️</span> Compatibilidade desconhecida</li>
+                    </ul>
+                </div>
+            </aside>
+        </section>
+
+        <!-- Rodapé com informações de direitos autorais -->
+        <footer class="rodape">
+            <p>&copy; <span id="year">2025</span> Otherworld Legends. Todos os direitos reservados.</p>
+        </footer>
+    </main>
+
+    <!-- JavaScript inserido: atualiza o ano automaticamente e permite abrir imagens em nova aba ao clicar -->
+    <script>
+        // atualiza o ano no rodapé
+        (function() {
+            const yearEl = document.getElementById('year');
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+        })();
+
+        // torna todas as imagens clicáveis para abrir em nova aba (útil para ver gifs/recursos em tamanho real)
+        (function() {
+            document.querySelectorAll('img').forEach(img => {
+                img.style.cursor = 'zoom-in';
+                img.addEventListener('click', () => {
+                    try {
+                        window.open(img.src, '_blank', 'noopener,noreferrer');
+                    } catch (e) {
+                        console.error('Erro abrindo imagem:', e);
+                    }
+                });
+            });
+        })();
+
+        // botão que cicla entre cores de fundo (persistente via localStorage)
+        (function() {
+            const btn = document.getElementById('change-bg');
+            if (!btn) return;
+            const colors = ['#381b1b', '#1b3a38', '#2e2b3a', '#053742', '#2f1e3a'];
+            let idx = Number(localStorage.getItem('bgIdx')) || 0;
+            const setBg = i => {
+                const color = colors[i % colors.length];
+                document.documentElement.style.setProperty('--bg', color);
+                localStorage.setItem('bgIdx', i % colors.length);
+            };
+            setBg(idx);
+            btn.addEventListener('click', () => {
+                idx = (idx + 1) % colors.length;
+                setBg(idx);
+            });
+        })();
+        
+    </script>
+</body>
+
+</html>

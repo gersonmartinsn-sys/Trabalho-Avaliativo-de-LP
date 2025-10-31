@@ -1,0 +1,247 @@
+/* =========================================
+    Reset básico
+    ========================================= */
+* {
+     margin: 0;
+     padding: 0;
+     box-sizing: border-box;
+}
+
+/* =========================================
+    Variáveis de cores e constantes (facilitam manutenção)
+    ========================================= */
+:root {
+     --max-width: 1200px;
+
+     --bg: #381b1b;         /* fundo da página */
+     --primary: #f4c542;    /* cor de destaque / títulos */
+     --nav: #5a2e2e;        /* barra de navegação / itens */
+     --card: #4a2222;      /* fundo de blocos de conteúdo */
+     --card-dark: #2e1515; /* fundo secundário dentro de blocos */
+     --border: #5a2e2e;    /* cor de bordas */
+     --text: #ffffff;
+     --muted: #cccccc;     /* texto secundário */
+}
+
+/* =========================================
+    Estilos base
+    ========================================= */
+body {
+     font-family: Arial, sans-serif;
+     background-color: var(--bg);
+     color: var(--text);
+}
+
+/* =========================================
+    Layout principal: container com largura máxima
+    ========================================= */
+.container {
+     display: flex;
+     max-width: var(--max-width);
+     margin: 0 auto;
+}
+
+/* Conteúdo principal e barra lateral */
+.main-content {
+     flex: 3;
+     padding: 20px;
+}
+
+.sidebar {
+     flex: 1;
+     padding: 20px;
+     background-color: var(--card-dark);
+     border-left: 1px solid var(--border);
+}
+
+/* =========================================
+    Cabeçalho (logo e banner)
+    ========================================= */
+.cabecalho {
+     display: flex;
+     flex-wrap: wrap;
+     margin: 20px auto;
+     max-width: var(--max-width);
+     border-bottom: 2px solid var(--border);
+}
+
+/* Contêineres de imagem do cabeçalho */
+.logo,
+.banner {
+     flex: 1 1 50%;
+     max-height: 250px;
+     overflow: hidden;
+}
+
+.logo img,
+.banner img {
+     width: 100%;
+     height: 100%;
+     object-fit: cover;
+     display: block;
+}
+
+/* =========================================
+    Barra de navegação
+    ========================================= */
+.barra-navegacao {
+     background-color: var(--nav);
+     max-width: var(--max-width);
+     margin: 0 auto;
+     border-radius: 6px;
+}
+
+.barra-navegacao nav ul {
+     display: flex;
+     justify-content: center;
+     list-style: none;
+}
+
+.barra-navegacao nav ul li {
+     margin: 0 15px;
+}
+
+.barra-navegacao nav ul li a {
+     color: var(--text);
+     text-decoration: none;
+     padding: 10px;
+     display: block;
+}
+
+.barra-navegacao nav ul li a:hover {
+     background-color: var(--bg);
+}
+
+/* controle para mudar fundo (botão) */
+.controle-fundo {
+     max-width: var(--max-width);
+     margin: 10px auto;
+     text-align: right;
+     padding: 0 20px;
+}
+
+#change-bg {
+     background-color: var(--nav);
+     color: var(--text);
+     border: 1px solid var(--border);
+     padding: 6px 10px;
+     border-radius: 4px;
+     cursor: pointer;
+     font-size: 14px;
+}
+
+#change-bg:hover {
+     opacity: 0.9;
+}
+
+/* =========================================
+    Blocos de conteúdo (cards)
+    ========================================= */
+.conteudo-steam,
+.sobre-jogo {
+     background-color: var(--card);
+     padding: 20px;
+     margin-bottom: 20px;
+     border-radius: 6px;
+}
+
+.conteudo-steam h2,
+.sobre-jogo h2 {
+     color: var(--primary);
+     margin-bottom: 15px;
+}
+
+/* Informações específicas (steam-info) */
+.steam-info {
+     background-color: var(--card-dark);
+     border-radius: 6px;
+     padding: 15px;
+}
+
+/* Lista de features dentro de steam-info */
+.steam-info ul.features {
+     list-style: none;
+     padding: 0;
+     margin-bottom: 15px;
+}
+
+.steam-info ul.features li {
+     background-color: var(--nav);
+     padding: 10px;
+     margin-bottom: 5px;
+     border-radius: 4px;
+     display: flex;
+     align-items: center;
+     gap: 10px;
+}
+
+/* Subtítulo / texto secundário dentro de steam-info */
+.steam-info .subtitulo {
+     font-size: 14px;
+     color: var(--muted);
+     margin-top: 15px;
+}
+
+/* =========================================
+    Rodapé
+    ========================================= */
+.rodape {
+     background-color: var(--card-dark);
+     text-align: center;
+     padding: 15px;
+     color: var(--muted);
+     margin-top: 30px;
+}
+
+/* =========================================
+    Responsividade: ajustes para telas pequenas
+    ========================================= */
+@media (max-width: 600px) {
+     .container {
+          flex-direction: column;
+          padding: 10px;
+     }
+
+     .main-content,
+     .sidebar {
+          flex: unset;
+          padding: 10px 0;
+          width: 100%;
+          border-left: none;
+     }
+
+     .sidebar {
+          /* quando empilhado, coloca uma borda superior */
+          border-left: none;
+          border-top: 1px solid var(--border);
+          margin-top: 20px;
+     }
+
+     .cabecalho {
+          flex-direction: column;
+          margin: 10px auto;
+     }
+
+     .logo,
+     .banner {
+          flex: unset;
+          max-height: 150px;
+          width: 100%;
+          margin-bottom: 10px;
+     }
+
+     .barra-navegacao nav ul {
+          flex-direction: column;
+          gap: 10px;
+          padding: 10px 0;
+     }
+
+     .barra-navegacao nav ul li {
+          margin: 0;
+          text-align: center;
+     }
+
+     .barra-navegacao nav ul li a {
+          padding: 12px 0;
+     }
+}
